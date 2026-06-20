@@ -4,9 +4,14 @@ PyBoardX is a C++ compiler core and Python-facing framework for writing simple P
 
 ```python
 from pyboardx import LED
+import time
 
-led = LED(2)
-led.on()
+while True:
+    led = LED(2)
+    led.on()
+    time.sleep(1)
+    led.off()
+    time.sleep(1)
 ```
 
 MVP targets:
@@ -51,6 +56,82 @@ pyboardx build examples/blink.py --target esp32
 pyboardx flash --target esp32 --port /dev/ttyUSB0 --fqbn esp32:esp32:esp32
 pyboardx run examples/blink.py --target arduino_uno --port /dev/ttyACM0 --fqbn arduino:avr:uno
 ```
+
+## Development Roadmap
+
+PyBoardX is currently an MVP compiler. The next development work should grow it
+in small, testable layers.
+
+### Implemented
+
+- C++20 compiler core with CMake.
+- Python package and CLI entry point.
+- pybind11 native compiler bindings.
+- Diagnostics with line and column reporting.
+- IR for components, method calls, delay, and forever loops.
+- Parser support for:
+  - `LED(pin).on()`
+  - `LED(pin).off()`
+  - `led = LED(pin)`
+  - `led.on()`
+  - `Button(pin).is_pressed()`
+  - `while True:`
+  - `time.sleep(seconds)`
+- Arduino-compatible generators for:
+  - `arduino_uno`
+  - `esp32`
+- C++ unit tests for parser, diagnostics, and generated code.
+
+### Next Features
+
+- Add a real lexer and AST before IR lowering.
+- Support Python comments, inline comments, and clearer syntax errors.
+- Add scoped symbol tables for loops and future functions.
+- Add `setup()` and `loop()` Python functions as an alternative to top-level code.
+- Add more components:
+  - `PWM`
+  - `Servo`
+  - `Buzzer`
+  - `AnalogInput`
+  - `DigitalOutput`
+  - `I2CDevice`
+  - `Serial`
+- Add more methods:
+  - `LED(pin).toggle()`
+  - `PWM(pin).write(value)`
+  - `AnalogInput(pin).read()`
+  - `Serial.println(value)`
+- Generate board project files automatically:
+  - Arduino CLI sketch folders
+  - ESP32 board profiles
+  - per-target build metadata
+- Improve `pyboardx flash`:
+  - auto-detect serial ports
+  - validate FQBN values
+  - show friendly upload errors
+- Add Python tests for the CLI and package API.
+- Add CI for macOS, Linux, and Windows.
+
+### Target Roadmap
+
+- Raspberry Pi Pico:
+  - generate Pico SDK or Arduino-Pico C++
+  - support GPIO, PWM, and sleep
+- Raspberry Pi Linux:
+  - generate Python or C++ using Linux GPIO backends
+  - support dry-run execution on development machines
+- STM32:
+  - generate Arduino STM32 or STM32Cube-compatible code
+  - add pin capability validation
+
+### Compiler Quality Goals
+
+- Keep the parser independent from target code generation.
+- Keep IR target-neutral and easy to inspect in tests.
+- Add validation passes before generation.
+- Add target capability checks, such as unsupported pins or missing PWM support.
+- Emit deterministic generated code for stable tests and reviews.
+- Keep every new language feature covered by both parser and generator tests.
 
 ## Architecture
 
