@@ -101,6 +101,11 @@ in small, testable layers.
   - `PWM(pin).write(value)`
   - `AnalogInput(pin).read()`
   - `Serial.println(value)`
+- Add package-aware integrations for common Python libraries:
+  - `requests` for HTTP and REST APIs.
+  - Firebase clients for realtime database, Firestore, authentication, and cloud messaging workflows.
+  - MQTT clients for IoT messaging.
+  - JSON helpers for API payloads.
 - Generate board project files automatically:
   - Arduino CLI sketch folders
   - ESP32 board profiles
@@ -114,6 +119,10 @@ in small, testable layers.
 
 ### Target Roadmap
 
+- Python Package Support:
+  - ESP32 and Arduino-class targets should compile supported package calls into native C++ libraries where possible, such as WiFi, HTTP client, Firebase, MQTT, and JSON libraries.
+  - Raspberry Pi Linux can run real Python packages directly when generating Python output.
+  - Unsupported packages should produce clear compiler diagnostics instead of failing during firmware build.
 - Raspberry Pi Pico:
   - generate Pico SDK or Arduino-Pico C++
   - support GPIO, PWM, and sleep
