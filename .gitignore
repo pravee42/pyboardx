@@ -1,0 +1,8 @@
+.venv/
+build/
+build-*/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+python/pyboardx/_pyboardx_native*.so
